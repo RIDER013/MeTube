@@ -3,7 +3,6 @@ import { AuthProvider } from './context/AuthContext';
 import { VideoProvider } from './context/VideoContext';
 import { Header } from './components/common/Header';
 import { Sidebar } from './components/common/Sidebar';
-import { MobileNav } from './components/common/MobileNav';
 import { UploadModal } from './components/modals/UploadModal';
 import { Home } from './pages/Home';
 import { Shorts } from './pages/Shorts';
@@ -12,13 +11,11 @@ import { Explore } from './pages/Explore';
 import { Search } from './pages/Search';
 import { ChannelPage } from './pages/Channel';
 import { CreatorStudio } from './pages/CreatorStudio';
-import { WatchTogether } from './pages/WatchTogether';
 import { Library } from './pages/Library';
 import { History } from './pages/History';
 import { WatchLater } from './pages/WatchLater';
 import { Settings } from './pages/Settings';
 import { Admin } from './pages/Admin';
-import { SkillMode } from './pages/SkillMode';
 import { Video } from './types';
 import { MOCK_VIDEOS } from './data/mockData';
 
@@ -40,7 +37,7 @@ function MainApp() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#0f0f0f] text-white flex flex-col selection:bg-red-600 selection:text-white">
       <Header
         currentTab={currentTab}
         setCurrentTab={setCurrentTab}
@@ -55,7 +52,7 @@ function MainApp() {
           isOpen={isSidebarOpen}
         />
 
-        <main className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0">
+        <main className="flex-1 flex flex-col min-w-0">
           {currentTab === 'home' && (
             <Home
               onSelectVideo={handleSelectVideo}
@@ -91,9 +88,6 @@ function MainApp() {
           {currentTab === 'studio' && (
             <CreatorStudio onOpenUpload={() => setIsUploadOpen(true)} />
           )}
-          {currentTab === 'watch-together' && (
-            <WatchTogether onSelectVideo={handleSelectVideo} />
-          )}
           {currentTab === 'library' && (
             <Library
               onSelectVideo={handleSelectVideo}
@@ -108,13 +102,8 @@ function MainApp() {
           )}
           {currentTab === 'settings' && <Settings />}
           {currentTab === 'admin' && <Admin />}
-          {currentTab === 'skill-mode' && (
-            <SkillMode onSelectVideo={handleSelectVideo} />
-          )}
         </main>
       </div>
-
-      <MobileNav currentTab={currentTab} setCurrentTab={setCurrentTab} />
 
       {isUploadOpen && (
         <UploadModal onClose={() => setIsUploadOpen(false)} />

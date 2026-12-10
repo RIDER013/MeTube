@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { User, Channel, Video, Comment, NotificationItem, WatchRoom, LearningNote, Playlist } from '../types';
+import { User, Channel, Video, Comment, NotificationItem, WatchRoom, LearningNote } from '../types';
 import { MOCK_CHANNELS, MOCK_VIDEOS, MOCK_COMMENTS, MOCK_NOTIFICATIONS, MOCK_ROOMS } from '../data/mockData';
 
 // Supabase configuration (optional - falls back to localStorage store)
@@ -12,17 +12,17 @@ export const supabase = SUPABASE_URL && SUPABASE_ANON_KEY
 
 // LocalStorage helpers for fully robust standalone operation
 const STORAGE_KEYS = {
-  USER: 'metube_current_user',
-  CHANNELS: 'metube_channels',
-  VIDEOS: 'metube_videos',
-  COMMENTS: 'metube_comments',
-  NOTIFICATIONS: 'metube_notifications',
-  ROOMS: 'metube_rooms',
-  NOTES: 'metube_learning_notes',
-  PLAYLISTS: 'metube_playlists',
-  HISTORY: 'metube_history',
-  SUBSCRIPTIONS: 'metube_subscriptions',
-  LIKED_VIDEOS: 'metube_liked_videos'
+  USER: 'mytube_current_user',
+  CHANNELS: 'mytube_channels',
+  VIDEOS: 'mytube_videos',
+  COMMENTS: 'mytube_comments',
+  NOTIFICATIONS: 'mytube_notifications',
+  ROOMS: 'mytube_rooms',
+  NOTES: 'mytube_learning_notes',
+  PLAYLISTS: 'mytube_playlists',
+  HISTORY: 'mytube_history',
+  SUBSCRIPTIONS: 'mytube_subscriptions',
+  LIKED_VIDEOS: 'mytube_liked_videos'
 };
 
 export const getStoredData = <T>(key: string, initialData: T): T => {
@@ -63,7 +63,7 @@ export const initializeStorage = () => {
     const defaultUser: User = {
       id: 'usr-me',
       username: 'AlexCreator',
-      email: 'alex@metube.com',
+      email: 'alex@mytube.com',
       avatar_url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80',
       channel_id: 'ch-1',
       role: 'creator',
@@ -74,13 +74,13 @@ export const initializeStorage = () => {
 };
 
 // Service API layer
-export const MeTubeService = {
+export const MyTubeService = {
   getCurrentUser: (): User => {
     initializeStorage();
     return getStoredData<User>(STORAGE_KEYS.USER, {
       id: 'usr-me',
       username: 'AlexCreator',
-      email: 'alex@metube.com',
+      email: 'alex@mytube.com',
       avatar_url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80',
       channel_id: 'ch-1',
       role: 'creator',
@@ -98,7 +98,7 @@ export const MeTubeService = {
   },
 
   saveVideo: (video: Video) => {
-    const videos = MeTubeService.getVideos();
+    const videos = MyTubeService.getVideos();
     const updated = [video, ...videos];
     setStoredData(STORAGE_KEYS.VIDEOS, updated);
   },
@@ -109,7 +109,7 @@ export const MeTubeService = {
   },
 
   getChannelById: (id: string): Channel | undefined => {
-    const channels = MeTubeService.getChannels();
+    const channels = MyTubeService.getChannels();
     return channels.find(c => c.id === id);
   },
 
@@ -130,7 +130,7 @@ export const MeTubeService = {
   },
 
   markNotificationRead: (id: string) => {
-    const notifs = MeTubeService.getNotifications();
+    const notifs = MyTubeService.getNotifications();
     const updated = notifs.map(n => n.id === id ? { ...n, read: true } : n);
     setStoredData(STORAGE_KEYS.NOTIFICATIONS, updated);
   },
@@ -141,7 +141,7 @@ export const MeTubeService = {
   },
 
   createWatchRoom: (room: WatchRoom) => {
-    const rooms = MeTubeService.getWatchRooms();
+    const rooms = MyTubeService.getWatchRooms();
     setStoredData(STORAGE_KEYS.ROOMS, [room, ...rooms]);
   },
 
@@ -161,3 +161,6 @@ export const MeTubeService = {
     setStoredData(STORAGE_KEYS.NOTES, notes.filter(n => n.id !== id));
   }
 };
+
+// Backward compatibility alias
+export const MeTubeService = MyTubeService;

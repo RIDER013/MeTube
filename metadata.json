@@ -1,6 +1,6 @@
 {
-  "name": "MeTube",
-  "description": "Your Video World — Modern video sharing platform with Shorts, Watch Together, Creator Studio, and Skill Mode.",
+  "name": "RIDERTub",
+  "description": "RIDERTub — Watch Beyond Limits. Premium futuristic video sharing platform with Universe, Explore, Spaces, Skill Mode, and My Vault.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

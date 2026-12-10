@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Video } from '../types';
 import { useVideos } from '../context/VideoContext';
-import { Play, Pause, Volume2, Maximize, ThumbsUp, ThumbsDown, Share2, Bookmark, Clock, CheckCircle2, MessageSquare, Send, BookOpen, ListPlus } from 'lucide-react';
+import { Play, Pause, Volume2, Maximize, ThumbsUp, ThumbsDown, Share2, Scissors, Download, Bookmark, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface WatchProps {
   video: Video;
@@ -10,12 +10,11 @@ interface WatchProps {
 }
 
 export const Watch: React.FC<WatchProps> = ({ video, onSelectVideo, onSelectChannel }) => {
-  const { videos, addComment, getComments, likeVideo, saveLearningNote } = useVideos();
+  const { videos, addComment, getComments, likeVideo } = useVideos();
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [commentInput, setCommentInput] = useState('');
-  const [noteInput, setNoteInput] = useState('');
-  const [showNoteSuccess, setShowNoteSuccess] = useState(false);
+  const [isDescExpanded, setIsDescExpanded] = useState(false);
 
   const comments = getComments(video.id);
 
@@ -26,54 +25,36 @@ export const Watch: React.FC<WatchProps> = ({ video, onSelectVideo, onSelectChan
     setCommentInput('');
   };
 
-  const handleSaveNote = () => {
-    if (!noteInput.trim()) return;
-    saveLearningNote({
-      id: 'note-' + Date.now(),
-      video_id: video.id,
-      user_id: 'usr-me',
-      video_title: video.title,
-      video_thumbnail: video.thumbnail_url,
-      timestamp_seconds: Math.floor(currentTime),
-      note_text: noteInput,
-      created_at: new Date().toISOString()
-    });
-    setNoteInput('');
-    setShowNoteSuccess(true);
-    setTimeout(() => setShowNoteSuccess(false), 2000);
-  };
-
   return (
-    <div className="flex-1 p-4 lg:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-      {/* Left Column: Player, Metadata, Comments & Skill Mode Notes */}
-      <div className="lg:col-span-2 space-y-6">
+    <div className="flex-1 p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 bg-[#0f0f0f]">
+      {/* Left Column: Player, Metadata, Comments */}
+      <div className="lg:col-span-2 space-y-4">
         {/* Video Player */}
-        <div className="relative aspect-video bg-black rounded-3xl overflow-hidden border border-slate-800 shadow-2xl group flex items-center justify-center">
+        <div className="relative aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group flex items-center justify-center">
           <img
             src={video.thumbnail_url}
             alt={video.title}
-            className={`w-full h-full object-cover transition-opacity ${isPlaying ? 'opacity-90' : 'opacity-70'}`}
+            className={`w-full h-full object-cover transition-opacity ${isPlaying ? 'opacity-95' : 'opacity-80'}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
           {/* Center Play Button */}
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="absolute w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl shadow-red-600/40 hover:scale-110 transition-transform"
+            className="absolute w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform"
           >
             {isPlaying ? <Pause className="w-8 h-8 fill-white" /> : <Play className="w-8 h-8 fill-white ml-1" />}
           </button>
 
-          {/* Bottom Player Toolbar */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 flex flex-col gap-2 bg-gradient-to-t from-black/90 to-transparent">
-            {/* Seek Bar */}
+          {/* Bottom Toolbar */}
+          <div className="absolute bottom-0 left-0 right-0 p-3 flex flex-col gap-2 bg-gradient-to-t from-black/90 to-transparent">
             <input
               type="range"
               min={0}
               max={video.duration}
               value={currentTime}
               onChange={(e) => setCurrentTime(Number(e.target.value))}
-              className="w-full accent-red-600 cursor-pointer h-1.5 rounded-full bg-slate-700"
+              className="w-full accent-red-600 cursor-pointer h-1 rounded-full bg-white/30"
             />
             <div className="flex items-center justify-between text-xs text-white">
               <div className="flex items-center gap-3">
@@ -90,131 +71,93 @@ export const Watch: React.FC<WatchProps> = ({ video, onSelectVideo, onSelectChan
           </div>
         </div>
 
-        {/* Video Title & Channel Info */}
-        <div className="space-y-4">
-          <h1 className="text-xl lg:text-2xl font-extrabold text-white tracking-tight">
-            {video.title}
-          </h1>
+        {/* Video Title */}
+        <h1 className="text-lg lg:text-xl font-bold text-white tracking-tight">
+          {video.title}
+        </h1>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
-            <div className="flex items-center gap-4">
-              <img
-                src={video.channel?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200'}
-                alt={video.channel?.name}
-                className="w-12 h-12 rounded-full object-cover border border-slate-800 cursor-pointer"
-                onClick={() => video.channel_id && onSelectChannel(video.channel_id)}
-              />
-              <div>
-                <h3
-                  className="text-sm font-bold text-white cursor-pointer hover:text-red-400 flex items-center gap-1.5"
-                  onClick={() => video.channel_id && onSelectChannel(video.channel_id)}
-                >
-                  <span>{video.channel?.name}</span>
-                  {video.channel?.verified && <CheckCircle2 className="w-3.5 h-3.5 text-red-500 fill-red-500/20" />}
-                </h3>
-                <p className="text-xs text-slate-400">{(video.channel?.subscribers_count || 0).toLocaleString()} subscribers</p>
-              </div>
-              <button className="ml-2 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-full shadow-lg shadow-red-600/20 transition-all">
-                Subscribe
-              </button>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center bg-slate-900 border border-slate-800 rounded-full overflow-hidden">
-                <button
-                  onClick={() => likeVideo(video.id)}
-                  className="flex items-center gap-2 px-4 py-2 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition-colors border-r border-slate-800"
-                >
-                  <ThumbsUp className="w-4 h-4" />
-                  <span>{video.likes_count}</span>
-                </button>
-                <button className="px-3 py-2 hover:bg-slate-800 text-slate-200 transition-colors">
-                  <ThumbsDown className="w-4 h-4" />
-                </button>
-              </div>
-
-              <button className="flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-semibold text-slate-200 rounded-full transition-colors">
-                <Share2 className="w-4 h-4" />
-                <span>Share</span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-semibold text-slate-200 rounded-full transition-colors">
-                <ListPlus className="w-4 h-4" />
-                <span>Save</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Description & Chapters */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-3">
-            <div className="flex items-center gap-3 text-xs font-semibold text-slate-400">
-              <span>{(video.views_count).toLocaleString()} views</span>
-              <span aria-hidden="true">·</span>
-              <span>Published {new Date(video.created_at).toLocaleDateString()}</span>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
-              {video.description}
-            </p>
-
-            {/* Chapters list */}
-            {video.chapters && video.chapters.length > 0 && (
-              <div className="pt-3 border-t border-slate-800">
-                <h4 className="text-xs font-bold text-white mb-2">Video Chapters</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {video.chapters.map((ch) => (
-                    <button
-                      key={ch.id}
-                      onClick={() => setCurrentTime(ch.start_seconds)}
-                      className="flex items-center justify-between p-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-red-500/50 text-xs text-slate-200 transition-all text-left group"
-                    >
-                      <span className="truncate group-hover:text-red-400">{ch.title}</span>
-                      <span className="text-red-500 font-mono text-[11px] shrink-0 ml-2">
-                        {Math.floor(ch.start_seconds / 60)}:{Math.floor(ch.start_seconds % 60).toString().padStart(2, '0')}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Skill Mode: Learning Notes Panel */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-red-500" />
-              <span>Skill Mode: Learning Notes & Bookmarks</span>
-            </h3>
-            <span className="text-[11px] text-slate-400 font-mono">
-              Timestamp: {Math.floor(currentTime / 60)}:{Math.floor(currentTime % 60).toString().padStart(2, '0')}
-            </span>
-          </div>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={noteInput}
-              onChange={(e) => setNoteInput(e.target.value)}
-              placeholder="Take a timestamped learning note for this lesson..."
-              className="flex-1 h-10 px-4 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
+        {/* Channel Row & Action Buttons */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
+          <div className="flex items-center gap-3">
+            <img
+              src={video.channel?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200'}
+              alt={video.channel?.name}
+              className="w-10 h-10 rounded-full object-cover cursor-pointer"
+              onClick={() => video.channel_id && onSelectChannel(video.channel_id)}
             />
-            <button
-              onClick={handleSaveNote}
-              className="px-5 h-10 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl transition-colors shadow-lg shadow-red-600/20"
-            >
-              Save Note
+            <div>
+              <h3
+                className="text-sm font-semibold text-white cursor-pointer hover:text-blue-400 flex items-center gap-1"
+                onClick={() => video.channel_id && onSelectChannel(video.channel_id)}
+              >
+                <span>{video.channel?.name}</span>
+                {video.channel?.verified && <CheckCircle2 className="w-3.5 h-3.5 text-[#aaa] fill-[#aaa]/20" />}
+              </h3>
+              <p className="text-[11px] text-[#aaa]">{(video.channel?.subscribers_count || 0).toLocaleString()} subscribers</p>
+            </div>
+            <button className="ml-4 px-4 py-2 bg-white hover:bg-[#e2e2e2] text-black text-xs font-semibold rounded-full transition-colors shadow-sm">
+              Subscribe
             </button>
           </div>
-          {showNoteSuccess && (
-            <p className="text-xs text-emerald-400 font-medium">Note saved successfully to Skill Mode library!</p>
-          )}
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center bg-[#272727] rounded-full overflow-hidden">
+              <button
+                onClick={() => likeVideo(video.id)}
+                className="flex items-center gap-2 px-3.5 py-2 hover:bg-[#3f3f3f] text-xs font-semibold text-white transition-colors border-r border-[#3f3f3f]"
+              >
+                <ThumbsUp className="w-4 h-4" />
+                <span>{video.likes_count}</span>
+              </button>
+              <button className="px-3 py-2 hover:bg-[#3f3f3f] text-white transition-colors">
+                <ThumbsDown className="w-4 h-4" />
+              </button>
+            </div>
+
+            <button className="flex items-center gap-2 px-3.5 py-2 bg-[#272727] hover:bg-[#3f3f3f] text-xs font-semibold text-white rounded-full transition-colors">
+              <Share2 className="w-4 h-4" />
+              <span>Share</span>
+            </button>
+
+            <button className="flex items-center gap-2 px-3.5 py-2 bg-[#272727] hover:bg-[#3f3f3f] text-xs font-semibold text-white rounded-full transition-colors">
+              <Scissors className="w-4 h-4" />
+              <span className="hidden sm:inline">Clip</span>
+            </button>
+
+            <button className="flex items-center gap-2 px-3.5 py-2 bg-[#272727] hover:bg-[#3f3f3f] text-xs font-semibold text-white rounded-full transition-colors">
+              <Download className="w-4 h-4" />
+              <span className="hidden sm:inline">Download</span>
+            </button>
+
+            <button className="flex items-center gap-2 px-3.5 py-2 bg-[#272727] hover:bg-[#3f3f3f] text-xs font-semibold text-white rounded-full transition-colors">
+              <Bookmark className="w-4 h-4" />
+              <span className="hidden sm:inline">Save</span>
+            </button>
+          </div>
         </div>
 
-        {/* Comments & Video Time Chat */}
-        <div className="space-y-4">
-          <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-red-500" />
-            <span>Comments & Time Chat ({comments.length})</span>
+        {/* Description Box with Accordion */}
+        <div 
+          onClick={() => setIsDescExpanded(!isDescExpanded)}
+          className="bg-[#272727] hover:bg-[#2f2f2f] transition-colors rounded-xl p-3.5 space-y-2 text-xs text-white cursor-pointer"
+        >
+          <div className="flex items-center gap-3 font-semibold text-[#aaa]">
+            <span>{(video.views_count).toLocaleString()} views</span>
+            <span>2 hours ago</span>
+          </div>
+          <p className={`leading-relaxed text-white ${isDescExpanded ? 'whitespace-pre-line' : 'line-clamp-2'}`}>
+            {video.description}
+          </p>
+          <div className="flex items-center gap-1 text-xs font-bold text-white pt-1">
+            <span>{isDescExpanded ? 'Show less' : '...more'}</span>
+            {isDescExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </div>
+        </div>
+
+        {/* Comments Section */}
+        <div className="space-y-4 pt-4">
+          <h3 className="text-base font-bold text-white flex items-center gap-4">
+            <span>{comments.length} Comments</span>
           </h3>
 
           <form onSubmit={handleCommentSubmit} className="flex gap-3">
@@ -222,42 +165,33 @@ export const Watch: React.FC<WatchProps> = ({ video, onSelectVideo, onSelectChan
               type="text"
               value={commentInput}
               onChange={(e) => setCommentInput(e.target.value)}
-              placeholder="Add a timestamped comment..."
-              className="flex-1 h-11 px-4 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
+              placeholder="Add a comment..."
+              className="flex-1 bg-transparent border-b border-[#3f3f3f] focus:border-white text-xs text-white pb-1 placeholder-[#aaa] focus:outline-none"
             />
             <button
               type="submit"
-              className="px-6 h-11 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl transition-colors shadow-lg shadow-red-600/20 flex items-center gap-2"
+              className="px-4 py-1.5 bg-[#3f3f3f] hover:bg-[#525252] text-white text-xs font-semibold rounded-full transition-colors"
             >
-              <Send className="w-4 h-4" />
-              <span>Comment</span>
+              Comment
             </button>
           </form>
 
-          <div className="space-y-3 pt-2">
+          <div className="space-y-4 pt-2">
             {comments.map((comment) => (
-              <div key={comment.id} className="p-4 bg-slate-900 border border-slate-800 rounded-2xl flex gap-3">
+              <div key={comment.id} className="flex gap-3">
                 <img
                   src={comment.user?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200'}
                   alt={comment.user?.username}
-                  className="w-10 h-10 rounded-full object-cover border border-slate-800 shrink-0"
+                  className="w-8 h-8 rounded-full object-cover shrink-0"
                 />
-                <div className="flex-1">
+                <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-white">{comment.user?.username || 'Viewer'}</span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-xs font-semibold text-white">{comment.user?.username || 'Viewer'}</span>
+                    <span className="text-[10px] text-[#aaa]">
                       {new Date(comment.created_at).toLocaleDateString()}
                     </span>
-                    {comment.timestamp_seconds !== undefined && (
-                      <button
-                        onClick={() => setCurrentTime(comment.timestamp_seconds!)}
-                        className="px-2 py-0.5 bg-red-600/20 text-red-400 text-[10px] font-mono rounded-md hover:bg-red-600/30 transition-colors"
-                      >
-                        {Math.floor(comment.timestamp_seconds / 60)}:{Math.floor(comment.timestamp_seconds % 60).toString().padStart(2, '0')}
-                      </button>
-                    )}
                   </div>
-                  <p className="text-xs text-slate-300 mt-1">{comment.content}</p>
+                  <p className="text-xs text-[#f1f1f1]">{comment.content}</p>
                 </div>
               </div>
             ))}
@@ -265,28 +199,28 @@ export const Watch: React.FC<WatchProps> = ({ video, onSelectVideo, onSelectChan
         </div>
       </div>
 
-      {/* Right Column: Related Videos */}
-      <div className="space-y-4">
-        <h3 className="text-base font-bold text-white">Related Videos</h3>
-        <div className="space-y-4">
+      {/* Right Column: Related Videos Sidebar */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-bold text-white">Related videos</h3>
+        <div className="space-y-3">
           {videos.filter(v => v.id !== video.id && !v.is_short).map((rel) => (
             <div
               key={rel.id}
               onClick={() => onSelectVideo(rel)}
-              className="flex gap-3 cursor-pointer group p-2 rounded-2xl hover:bg-slate-900 transition-colors"
+              className="flex gap-2 cursor-pointer group"
             >
-              <div className="relative w-40 aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0">
-                <img src={rel.thumbnail_url} alt={rel.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                <span className="absolute bottom-1 right-1 px-1.5 py-0.5 bg-black/80 text-white text-[9px] font-bold rounded">
+              <div className="relative w-40 aspect-video rounded-xl overflow-hidden bg-[#272727] shrink-0">
+                <img src={rel.thumbnail_url} alt={rel.title} className="w-full h-full object-cover" />
+                <span className="absolute bottom-1 right-1 px-1 py-0.5 bg-black/80 text-white text-[10px] font-semibold rounded">
                   {rel.duration_formatted}
                 </span>
               </div>
-              <div className="flex-1 min-w-0">
-                <h4 className="text-xs font-semibold text-white line-clamp-2 group-hover:text-red-400 transition-colors leading-snug">
+              <div className="flex-1 min-w-0 space-y-1">
+                <h4 className="text-xs font-semibold text-white line-clamp-2 leading-snug group-hover:text-blue-400">
                   {rel.title}
                 </h4>
-                <p className="text-[11px] text-slate-400 mt-1">{rel.channel?.name}</p>
-                <p className="text-[10px] text-slate-500 mt-0.5">{(rel.views_count / 1000).toFixed(1)}k views</p>
+                <p className="text-[11px] text-[#aaa]">{rel.channel?.name}</p>
+                <p className="text-[11px] text-[#aaa]">{(rel.views_count / 1000).toFixed(1)}k views</p>
               </div>
             </div>
           ))}

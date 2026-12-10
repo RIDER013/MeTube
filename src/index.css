@@ -3,6 +3,6 @@
 
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100 antialiased selection:bg-red-600 selection:text-white;
+    @apply bg-[#0f0f0f] text-white antialiased selection:bg-red-600 selection:text-white;
   }
 }

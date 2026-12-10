@@ -1,0 +1,8 @@
+{
+  "appId": "com.rider.mytube",
+  "appName": "MyTube",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

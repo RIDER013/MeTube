@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useVideos } from '../context/VideoContext';
+import { Video } from '../types';
 import { Flame, ThumbsUp, MessageSquare, Share2, Music, ChevronUp, ChevronDown } from 'lucide-react';
 
 export const Shorts: React.FC = () => {
@@ -16,8 +17,8 @@ export const Shorts: React.FC = () => {
 
   const currentShort = shorts[currentIndex % shorts.length];
 
-  const handleNext = () => setCurrentIndex(prev => prev + 1);
-  const handlePrev = () => setCurrentIndex(prev => (prev > 0 ? prev - 1 : shorts.length - 1));
+  const handleNext = () => setCurrentIndex((prev: number) => prev + 1);
+  const handlePrev = () => setCurrentIndex((prev: number) => (prev > 0 ? prev - 1 : shorts.length - 1));
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center p-4 bg-slate-950">
@@ -36,7 +37,7 @@ export const Shorts: React.FC = () => {
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-10">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 text-red-500 fill-red-500" />
-            <span className="text-xs font-bold tracking-wider uppercase">MeTube Shorts</span>
+            <span className="text-xs font-bold tracking-wider uppercase">MyTube Shorts</span>
           </div>
         </div>
 

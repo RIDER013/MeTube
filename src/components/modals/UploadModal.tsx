@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Upload, CheckCircle2, Film, Flame, AlertCircle } from 'lucide-react';
+import { X, Upload, CheckCircle2, Film, Flame } from 'lucide-react';
 import { useVideos } from '../../context/VideoContext';
 import { useAuth } from '../../context/AuthContext';
 import { Video } from '../../types';
@@ -24,6 +24,17 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose }) => {
   const [progress, setProgress] = useState(0);
   const [success, setSuccess] = useState(false);
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const objectUrl = URL.createObjectURL(file);
+      setVideoUrl(objectUrl);
+      if (!title) {
+        setTitle(file.name.replace(/\.[^/.]+$/, ''));
+      }
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
@@ -32,7 +43,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose }) => {
     setProgress(20);
 
     const interval = setInterval(() => {
-      setProgress(prev => {
+      setProgress((prev: number) => {
         if (prev >= 100) {
           clearInterval(interval);
           setUploading(false);
@@ -63,7 +74,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose }) => {
             likes_count: 0,
             dislikes_count: 0,
             category,
-            tags: tagsInput.split(',').map(t => t.trim()).filter(Boolean),
+            tags: tagsInput.split(',').map((t: string) => t.trim()).filter(Boolean),
             visibility,
             is_short: isShort,
             chapters: [
@@ -94,7 +105,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose }) => {
               <Upload className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Upload Video to MeTube</h2>
+              <h2 className="text-base font-bold text-white">Upload Video to MyTube</h2>
               <p className="text-xs text-slate-400">Publish long-form videos or vertical Shorts</p>
             </div>
           </div>
@@ -112,7 +123,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose }) => {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-lg font-bold text-white">Video Published Successfully!</h3>
-            <p className="text-xs text-slate-400 mt-1">Your video is now live on MeTube.</p>
+            <p className="text-xs text-slate-400 mt-1">Your video is now live on MyTube.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto custom-scrollbar">
@@ -138,6 +149,16 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose }) => {
                 <Flame className="w-4 h-4" />
                 <span>Vertical Short</span>
               </button>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Select Video File *</label>
+              <input
+                type="file"
+                accept="video/*"
+                onChange={handleFileChange}
+                className="w-full text-xs text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-600 file:text-white hover:file:bg-red-500 cursor-pointer bg-slate-950 border border-slate-800 rounded-xl p-2"
+              />
             </div>
 
             <div>
