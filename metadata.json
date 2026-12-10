@@ -1,0 +1,6 @@
+{
+  "name": "MeTube",
+  "description": "Your Video World — Modern video sharing platform with Shorts, Watch Together, Creator Studio, and Skill Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
