@@ -27,9 +27,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          platforms: 'platforms;android-34'
-          build-tools: '34.0.0'
-          package-tools: true
+          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
