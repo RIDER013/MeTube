@@ -1,11 +1,5 @@
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-
-@layer base {
-  body {
-    @apply bg-[#0f0f0f] text-white antialiased selection:bg-red-600 selection:text-white;
-  }
-}
+@import "tailwindcss"; @custom-variant dark (&:where(.dark, .dark *)); div:has(>main){background-color:#07080D!important;background-image:radial-gradient(circle at 50% 18%,rgba(255,46,84,0.22),rgba(184,29,72,0.08) 38%,transparent 70%)!important;color:#fff!important}main{min-height:calc(100vh - 5rem)!important;justify-content:space-between!important}main>div:first-of-type{margin-top:1.5rem!important}main .w-20,main .w-20>div{background:linear-gradient(135deg,#FF2E54,#B81D48,#2B0918)!important}main .w-20{box-shadow:0 0 40px rgba(255,46,84,0.45)!important;margin-bottom:1rem!important}main p,main h1{color:#fff!important}main p span,main h1 span{color:#FF2E54!important} @layer base { body { @apply bg-[#0f0f0f] text-white antialiased selection:bg-red-600 selection:text-white; }  }
+ /
 
 @keyframes rootFlow {
   0% {

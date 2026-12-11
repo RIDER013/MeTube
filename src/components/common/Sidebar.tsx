@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Clapperboard, Bot, Bookmark, UserCircle, Library, History, Clock, ThumbsUp, Compass, Music, Gamepad2, Newspaper, Trophy, BarChart3 } from 'lucide-react';
+import { Home, Clapperboard, Bot, Bookmark, UserCircle, Library, History, Clock, ThumbsUp, Compass, Music, Gamepad2, Newspaper, Trophy, BarChart3, BookOpen } from 'lucide-react';
 
 interface SidebarProps {
   currentTab: string;
@@ -13,6 +13,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, isOpen, onClose, onTriggerRu, ruGlowing, ruTimePopupVisible, elapsedTimeStr }) => {
+  const [showBubbleMenu, setShowBubbleMenu] = React.useState(false);
   const mainItems = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'shorts', label: 'Shorts', icon: Clapperboard },
@@ -60,7 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, isO
         {isOpen ? (
           <>
             {/* Simple Mode & Creator Mode Switcher at top above Home */}
-            <div className="grid grid-cols-2 gap-2 pb-4 border-b border-[var(--rh-border)]">
+            <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[var(--rh-border)]">
               <button
                 onClick={() => {
                   setCurrentTab('home');
@@ -90,6 +91,47 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, isO
                 <BarChart3 className="w-3.5 h-3.5" style={{ color: currentTab === 'studio' ? 'var(--rh-accent-text)' : 'var(--rh-accent)' }} />
                 <span>Creator</span>
               </button>
+            </div>
+
+            {/* Glowing Bubble right below top ribbon */}
+<div style={{display: 'none'}} className="relative py-3 px-2 border-b border-[var(--rh-border)]">
+              <div
+                onClick={() => setShowBubbleMenu(!showBubbleMenu)}
+                className="w-full flex items-center justify-between p-2.5 rounded-2xl bg-gradient-to-r from-red-600/25 via-pink-600/25 to-purple-600/25 border border-red-500/50 shadow-[0_0_20px_rgba(239,68,68,0.5)] cursor-pointer animate-pulse hover:shadow-[0_0_30px_rgba(239,68,68,0.8)] transition-all"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
+                  <span className="text-xs font-extrabold text-white tracking-wider">Timepass & Skills</span>
+                </div>
+                <span className="text-[10px] text-red-200 font-bold bg-red-950/80 px-2 py-0.5 rounded-full border border-red-500/40">Switch</span>
+              </div>
+
+              {showBubbleMenu && (
+                <div className="absolute left-2 right-2 top-full mt-1 bg-[#1a1418] border border-red-500/50 rounded-2xl shadow-2xl p-2 z-50 space-y-1">
+                  <button
+                    onClick={() => {
+                      setCurrentTab('home');
+                      setShowBubbleMenu(false);
+                      if (onClose) onClose();
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-red-600/20 flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-amber-500" />
+                    <span>Timepass</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setCurrentTab('skill-mode');
+                      setShowBubbleMenu(false);
+                      if (onClose) onClose();
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-red-600/20 flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-purple-500" />
+                    <span>Skills</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="space-y-1 py-4 border-b border-[var(--rh-border)]">

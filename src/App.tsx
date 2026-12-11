@@ -23,6 +23,7 @@ import { History } from './pages/History';
 import { WatchLater } from './pages/WatchLater';
 import { Settings } from './pages/Settings';
 import { Admin } from './pages/Admin';
+import { SkillMode } from './pages/SkillMode';
 import { Video } from './types';
 import { MOCK_VIDEOS } from './data/mockData';
 import { getDashboardThemeById } from './data/onboardingThemes';
@@ -34,6 +35,8 @@ function GlobalAppContent() {
   const [selectedChannelId, setSelectedChannelId] = useState<string>('ch-1');
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 768);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [showFloatingSwitchMenu, setShowFloatingSwitchMenu] = useState(false);
+  const isSkillMode = currentTab === 'skill-mode';
 
   const [sessionStartTime] = useState<number>(() => Date.now());
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
@@ -150,6 +153,55 @@ function GlobalAppContent() {
           />
         )}
 
+        {/* Floating Centered Mode Switcher Pill Just Below Header */}
+        {currentTab !== 'login-page' && currentTab !== 'onboarding-1' && currentTab !== 'onboarding-2' && (
+<div className="hidden translate-x-1/2 z-[9999] select-none">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setShowFloatingSwitchMenu(!showFloatingSwitchMenu)}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-lg transition-all cursor-pointer flex items-center gap-2 ${
+                  isSkillMode ? 'bg-sky-400' : 'bg-emerald-500'
+                }`}
+              >
+                <span>{isSkillMode ? 'Skills' : 'Timepass'}</span>
+                <span className="text-[10px]">▼</span>
+              </button>
+
+              {showFloatingSwitchMenu && (
+                <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-36 bg-[#1a1418] border border-white/20 rounded-xl shadow-2xl p-1 z-[9999] space-y-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCurrentTab('home');
+                      setShowFloatingSwitchMenu(false);
+                    }}
+                    className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-bold text-white flex items-center gap-2 transition-colors cursor-pointer ${
+                      !isSkillMode ? 'bg-emerald-500/40 text-emerald-200' : 'hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span>Timepass</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCurrentTab('skill-mode');
+                      setShowFloatingSwitchMenu(false);
+                    }}
+                    className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-bold text-white flex items-center gap-2 transition-colors cursor-pointer ${
+                      isSkillMode ? 'bg-sky-400/40 text-sky-200' : 'hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-sky-400" />
+                    <span>Skills</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-1 relative">
           <Sidebar
             currentTab={currentTab}
@@ -167,6 +219,7 @@ function GlobalAppContent() {
               <Home
                 onSelectVideo={handleSelectVideo}
                 onSelectChannel={handleSelectChannel}
+                setCurrentTab={setCurrentTab}
               />
             )}
             {currentTab === 'shorts' && <Shorts />}
@@ -218,6 +271,7 @@ function GlobalAppContent() {
             )}
             {currentTab === 'settings' && <Settings />}
             {currentTab === 'admin' && <Admin />}
+            {currentTab === 'skill-mode' && <SkillMode onSelectVideo={handleSelectVideo} />}
           </main>
         </div>
 

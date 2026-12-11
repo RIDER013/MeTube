@@ -43,7 +43,7 @@ export const Login: React.FC = () => {
           {/* Larger Welcome Heading */}
           <h1 className="text-[28px] sm:text-[32px] leading-[1.2] font-extrabold tracking-tight text-[#2b1818] text-balance">
             Welcome to <span className="text-[#e04362]">RIDER</span> Virtual World
-          </h1>
+</h1><p className="mt-3 text-[15px] leading-relaxed text-white/65 max-w-[300px]">Stream, create, and explore without limits.</p>
         </div>
 
         {/* Continue with Google Button positioned slightly lower */}
@@ -53,7 +53,7 @@ export const Login: React.FC = () => {
           onClick={signInWithGoogle}
           disabled={signingIn}
           className="w-full min-h-[54px] bg-gradient-to-br from-[#f25c78] to-[#e04362] hover:brightness-105 active:scale-[0.97] disabled:opacity-70 disabled:cursor-not-allowed text-white rounded-full px-6 py-3.5 text-[16px] font-semibold flex items-center justify-center gap-3 cursor-pointer shadow-[0_8px_20px_rgba(224,67,98,0.3)] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e04362] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fff6f4]"
-        >
+style={{ background: 'rgba(255, 255, 255, 0.92)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255, 255, 255, 0.25)', color: '#07080D', boxShadow: '0 10px 30px rgba(255, 255, 255, 0.12)' }}>
           {signingIn ? (
             <>
               <Loader2 className="w-5 h-5 animate-spin text-white shrink-0" />

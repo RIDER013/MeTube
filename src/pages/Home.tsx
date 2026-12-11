@@ -11,10 +11,12 @@ import {
 interface HomeProps {
   onSelectVideo: (video: Video) => void;
   onSelectChannel: (channelId: string) => void;
+  setCurrentTab?: (tab: string) => void;
   ruGlow?: boolean;
 }
 
-export const Home: React.FC<HomeProps> = ({ onSelectVideo, onSelectChannel, ruGlow }) => {
+export const Home: React.FC<HomeProps> = ({ onSelectVideo, onSelectChannel, setCurrentTab, ruGlow }) => {
+  const [showBoyMenu, setShowBoyMenu] = React.useState(false);
   const { videos, activeCategory, setActiveCategory } = useVideos();
   const { interests, dashboardThemeId } = useAuth();
 

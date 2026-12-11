@@ -39,10 +39,10 @@ export const DemoBubble: React.FC<DemoBubbleProps> = ({ currentTab, onSelectTab,
   };
 
   return (
-    <div className="fixed bottom-20 right-5 z-50 flex flex-col items-end select-none">
+    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex items-center select-none">
       {/* Expanded Menu Panel */}
       {isOpen && (
-        <div className="mb-3 w-72 bg-[#121629] border border-cyan-500/30 rounded-2xl p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl animate-in fade-in slide-in-from-bottom-3 duration-150">
+        <div className="mr-3 w-72 bg-[#121629] border border-cyan-500/30 rounded-2xl p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl animate-in fade-in slide-in-from-right-3 duration-150">
           <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-white/10">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />

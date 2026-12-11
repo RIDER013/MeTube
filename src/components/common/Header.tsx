@@ -119,6 +119,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onTog
         </button>
       </div>
 
+
+
       {/* Center: Desktop Search Bar & Microphone */}
       <div className="hidden md:flex items-center flex-1 max-w-xl mx-8 gap-3">
         <form onSubmit={handleSearchSubmit} className="flex items-center flex-1">
