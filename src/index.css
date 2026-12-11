@@ -6,3 +6,134 @@
     @apply bg-[#0f0f0f] text-white antialiased selection:bg-red-600 selection:text-white;
   }
 }
+
+@keyframes rootFlow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rootBranchFlow {
+  0% {
+    stroke-dashoffset: 140;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rootBreath {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-root-flow {
+  animation: rootFlow 4.2s linear infinite;
+}
+
+.animate-root-branch {
+  animation: rootBranchFlow 3.2s linear infinite;
+}
+
+.animate-root-breath {
+  animation: rootBreath 3.6s ease-in-out infinite;
+}
+
+@keyframes guideFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-guide-float {
+  animation: guideFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes waterFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-water-flow {
+  background-size: 250% 100%;
+  animation: waterFlow 3.5s ease infinite;
+}
+
+@keyframes milaWaveHand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes milaHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+}
+
+@keyframes milaBlinkEyes {
+  0%, 92%, 100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+.mila-waving-arm {
+  transform-origin: 158px 155px;
+  animation: milaWaveHand 1.4s ease-in-out infinite;
+}
+
+.mila-head-group {
+  transform-origin: 120px 125px;
+  animation: milaHeadTilt 2.8s ease-in-out infinite;
+}
+
+.mila-eyelid {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0);
+  animation: milaBlinkEyes 3.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-root-flow,
+  .animate-root-branch,
+  .animate-root-breath,
+  .animate-guide-float,
+  .mila-waving-arm,
+  .mila-head-group,
+  .mila-eyelid {
+    animation: none;
+  }
+}

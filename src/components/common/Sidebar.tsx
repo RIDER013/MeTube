@@ -1,17 +1,24 @@
 import React from 'react';
-import { Home, Flame, Clapperboard, Library, History, Clock, ThumbsUp, Settings } from 'lucide-react';
+import { Home, Clapperboard, Bot, Bookmark, UserCircle, Library, History, Clock, ThumbsUp, Compass, Music, Gamepad2, Newspaper, Trophy, BarChart3 } from 'lucide-react';
 
 interface SidebarProps {
   currentTab: string;
   setCurrentTab: (tab: string) => void;
   isOpen: boolean;
+  onClose?: () => void;
+  onTriggerRu?: () => void;
+  ruGlowing?: boolean;
+  ruTimePopupVisible?: boolean;
+  elapsedTimeStr?: string;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, isOpen }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, isOpen, onClose, onTriggerRu, ruGlowing, ruTimePopupVisible, elapsedTimeStr }) => {
   const mainItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'shorts', label: 'Shorts', icon: Flame },
-    { id: 'explore', label: 'Subscriptions', icon: Clapperboard },
+    { id: 'shorts', label: 'Shorts', icon: Clapperboard },
+    { id: 'chat', label: 'Ru', icon: Bot },
+    { id: 'saved', label: 'Saved', icon: Bookmark },
+    { id: 'library', label: 'You', icon: UserCircle },
   ];
 
   const libraryItems = [
@@ -21,69 +28,203 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, isO
     { id: 'liked', label: 'Liked Videos', icon: ThumbsUp },
   ];
 
-  if (!isOpen) {
-    return (
-      <aside className="w-18 bg-[#0f0f0f] flex flex-col items-center py-3 shrink-0 h-[calc(100vh-3.5rem)] sticky top-14 space-y-6">
-        {mainItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = currentTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setCurrentTab(item.id)}
-              className={`flex flex-col items-center justify-center w-16 h-18 rounded-xl transition-colors ${
-                isActive ? 'text-white bg-[#272727]' : 'text-[#aaa] hover:bg-[#272727] hover:text-white'
-              }`}
-            >
-              <Icon className="w-5 h-5 mb-1" />
-              <span className="text-[10px] tracking-tight">{item.label}</span>
-            </button>
-          );
-        })}
-      </aside>
-    );
-  }
+  const exploreItems = [
+    { id: 'trending', label: 'Trending', icon: Compass },
+    { id: 'music', label: 'Music', icon: Music },
+    { id: 'gaming', label: 'Gaming', icon: Gamepad2 },
+    { id: 'news', label: 'News', icon: Newspaper },
+    { id: 'sports', label: 'Sports', icon: Trophy },
+  ];
 
   return (
-    <aside className="w-60 bg-[#0f0f0f] flex flex-col shrink-0 h-[calc(100vh-3.5rem)] sticky top-14 overflow-y-auto px-3 py-3 custom-scrollbar">
-      <div className="space-y-1 pb-4 border-b border-[#272727]">
-        {mainItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = currentTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setCurrentTab(item.id)}
-              className={`w-full flex items-center gap-6 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                isActive ? 'bg-[#272727] text-white font-semibold' : 'text-[#aaa] hover:bg-[#272727] hover:text-white'
-              }`}
-            >
-              <Icon className="w-5 h-5" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 bg-black/70 z-40 md:hidden backdrop-blur-xs transition-opacity"
+        />
+      )}
 
-      <div className="space-y-1 py-4 border-b border-[#272727]">
-        <p className="px-3 mb-2 text-xs font-bold text-white uppercase tracking-wider">You</p>
-        {libraryItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = currentTab === item.id;
-          return (
+      {/* Sidebar / Slide-over Drawer */}
+      <aside
+        className={`
+        fixed md:sticky top-14 z-50 h-[calc(100vh-3.5rem)] bg-[var(--rh-surface)] text-[var(--rh-text)] flex flex-col shrink-0 transition-all duration-300 overflow-y-auto custom-scrollbar border-r border-[var(--rh-border)]
+        ${
+          isOpen
+            ? 'translate-x-0 w-64 md:w-60 px-3 py-3'
+            : '-translate-x-full md:translate-x-0 md:w-18 items-center py-3'
+        }
+      `}
+      >
+        {isOpen ? (
+          <>
+            {/* Simple Mode & Creator Mode Switcher at top above Home */}
+            <div className="grid grid-cols-2 gap-2 pb-4 border-b border-[var(--rh-border)]">
+              <button
+                onClick={() => {
+                  setCurrentTab('home');
+                  if (onClose) onClose();
+                }}
+                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                style={
+                  currentTab !== 'studio'
+                    ? { backgroundColor: 'var(--rh-accent)', color: 'var(--rh-accent-text)' }
+                    : { backgroundColor: 'var(--rh-surface-2)', color: 'var(--rh-text)' }
+                }
+              >
+                <span>Simple</span>
+              </button>
+              <button
+                onClick={() => {
+                  setCurrentTab('studio');
+                  if (onClose) onClose();
+                }}
+                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                style={
+                  currentTab === 'studio'
+                    ? { backgroundColor: 'var(--rh-accent)', color: 'var(--rh-accent-text)' }
+                    : { backgroundColor: 'var(--rh-surface-2)', color: 'var(--rh-text)' }
+                }
+              >
+                <BarChart3 className="w-3.5 h-3.5" style={{ color: currentTab === 'studio' ? 'var(--rh-accent-text)' : 'var(--rh-accent)' }} />
+                <span>Creator</span>
+              </button>
+            </div>
+
+            <div className="space-y-1 py-4 border-b border-[var(--rh-border)]">
+              {mainItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentTab === item.id;
+                const isRu = item.id === 'chat';
+                return (
+                  <div key={item.id} className="relative">
+                    <button
+                      onClick={() => {
+                        if (isRu) {
+                          if (onTriggerRu) onTriggerRu();
+                        } else {
+                          setCurrentTab(item.id);
+                        }
+                        if (onClose) onClose();
+                      }}
+                      className={`w-full flex items-center gap-6 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[var(--rh-surface-2)] text-[var(--rh-text)] font-semibold'
+                          : 'text-[var(--rh-muted)] hover:bg-[var(--rh-surface-2)] hover:text-[var(--rh-text)]'
+                      } ${isRu && ruGlowing ? 'ring-2 ring-amber-600 bg-amber-950/25 shadow-[0_0_25px_rgba(217,119,6,0.85)] scale-[1.02]' : ''}`}
+                    >
+                      <Icon className="w-5 h-5" style={isActive || isRu ? { color: isRu ? '#d97706' : 'var(--rh-accent)' } : undefined} />
+                      <span>{item.label}</span>
+                    </button>
+                    {isRu && ruTimePopupVisible && (
+                      <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 bg-[#291408] text-amber-200 text-xs font-bold px-3 py-1.5 rounded-xl shadow-2xl border border-amber-600/50 whitespace-nowrap animate-bounce">
+                        Active: {elapsedTimeStr || '0s'}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="space-y-1 py-4 border-b border-[var(--rh-border)]">
+              <p className="px-3 mb-2 text-xs font-bold text-[var(--rh-text)] uppercase tracking-wider">You</p>
+              {libraryItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setCurrentTab(item.id);
+                      if (onClose) onClose();
+                    }}
+                    className={`w-full flex items-center gap-6 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[var(--rh-surface-2)] text-[var(--rh-text)] font-semibold'
+                        : 'text-[var(--rh-muted)] hover:bg-[var(--rh-surface-2)] hover:text-[var(--rh-text)]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" style={isActive ? { color: 'var(--rh-accent)' } : undefined} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="space-y-1 py-4">
+              <p className="px-3 mb-2 text-xs font-bold text-[var(--rh-text)] uppercase tracking-wider">Explore</p>
+              {exploreItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setCurrentTab(item.id);
+                      if (onClose) onClose();
+                    }}
+                    className={`w-full flex items-center gap-6 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[var(--rh-surface-2)] text-[var(--rh-text)] font-semibold'
+                        : 'text-[var(--rh-muted)] hover:bg-[var(--rh-surface-2)] hover:text-[var(--rh-text)]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" style={isActive ? { color: 'var(--rh-accent)' } : undefined} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <div className="hidden md:flex flex-col items-center space-y-6">
             <button
-              key={item.id}
-              onClick={() => setCurrentTab(item.id)}
-              className={`w-full flex items-center gap-6 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                isActive ? 'bg-[#272727] text-white font-semibold' : 'text-[#aaa] hover:bg-[#272727] hover:text-white'
+              onClick={() => setCurrentTab('studio')}
+              className={`flex flex-col items-center justify-center w-16 h-18 rounded-xl transition-colors cursor-pointer ${
+                currentTab === 'studio'
+                  ? 'text-[var(--rh-text)] bg-[var(--rh-surface-2)]'
+                  : 'text-[var(--rh-muted)] hover:bg-[var(--rh-surface-2)] hover:text-[var(--rh-text)]'
               }`}
+              title="Creator Mode"
             >
-              <Icon className="w-5 h-5" />
-              <span>{item.label}</span>
+              <BarChart3 className="w-5 h-5 mb-1" style={{ color: 'var(--rh-accent)' }} />
+              <span className="text-[9px] tracking-tight">Studio</span>
             </button>
-          );
-        })}
-      </div>
-    </aside>
+            {mainItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentTab === item.id;
+              const isRu = item.id === 'chat';
+              return (
+                <div key={item.id} className="relative">
+                  <button
+                    onClick={() => {
+                      if (isRu) {
+                        if (onTriggerRu) onTriggerRu();
+                      } else {
+                        setCurrentTab(item.id);
+                      }
+                    }}
+                    className={`flex flex-col items-center justify-center w-16 h-18 rounded-xl transition-all cursor-pointer ${
+                      isActive
+                        ? 'text-[var(--rh-text)] bg-[var(--rh-surface-2)]'
+                        : 'text-[var(--rh-muted)] hover:bg-[var(--rh-surface-2)] hover:text-[var(--rh-text)]'
+                    } ${isRu && ruGlowing ? 'ring-2 ring-amber-600 bg-amber-950/25 shadow-[0_0_25px_rgba(217,119,6,0.85)] scale-[1.03]' : ''}`}
+                  >
+                    <Icon className="w-5 h-5 mb-1" style={isActive || isRu ? { color: isRu ? '#d97706' : 'var(--rh-accent)' } : undefined} />
+                    <span className="text-[10px] tracking-tight">{item.label}</span>
+                  </button>
+                  {isRu && ruTimePopupVisible && (
+                    <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 bg-[#291408] text-amber-200 text-xs font-bold px-3 py-1.5 rounded-xl shadow-2xl border border-amber-600/50 whitespace-nowrap animate-bounce">
+                      Active: {elapsedTimeStr || '0s'}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </aside>
+    </>
   );
 };

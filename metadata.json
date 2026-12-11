@@ -1,6 +1,6 @@
 {
-  "name": "RIDERTub",
-  "description": "RIDERTub — Watch Beyond Limits. Premium futuristic video sharing platform with Universe, Explore, Spaces, Skill Mode, and My Vault.",
+  "name": "RiderHub",
+  "description": "RiderHub — Watch Beyond Limits. Premium video sharing platform.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
